@@ -1,76 +1,54 @@
-# 🛠️ Mini Scripting Engine — SPEEK Language Interpreter
+# 🛠️ SPEEK: a Mini Scripting Language in Java
 
-A mini scripting engine built in Java that implements a custom programming language called **SPEEK**. Built from scratch to understand how interpreters and compilers work under the hood.
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Status](https://img.shields.io/badge/status-in%20progress-orange?style=flat-square)
 
----
+**SPEEK** is a small, English-like scripting language that I'm building from scratch in Java to learn how interpreters work: source text → tokens → abstract syntax tree → execution.
 
-## ✨ What it does
+## 📖 What SPEEK looks like
 
-- 🔤 **Lexer** — Tokenizes raw source code into meaningful tokens
-- 🌳 **Parser** — Builds an Abstract Syntax Tree (AST) from tokens
-- ⚙️ **Evaluator** — Walks the AST and executes the program
-- 💬 **Custom Language** — SPEEK has its own syntax and grammar rules
+```text
+let score be 10
+let bonus be score * 2 + 5
+say "Total:"
+say score + bonus
 
----
+repeat 3 times
+    say "SPEEK!"
+```
 
-## 🧠 Why I built this
-
-Understanding how programming languages work internally is a core CS skill. This project helped me deeply understand:
-- How source code is broken into tokens
-- How syntax rules are enforced via parsing
-- How code actually gets executed at runtime
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology |
+| Statement | Syntax |
 |---|---|
-| Language | Java |
-| Concepts | Lexing, Parsing, AST, Interpretation |
-| Type | Language Interpreter |
+| Variable | `let <name> be <expression>` |
+| Print | `say <expression>` |
+| Condition | `if <expr> is greater than <expr> then` |
+| Loop | `repeat <number> times` |
+| Expressions | numbers, strings, variables, `+ - * /` with correct precedence |
+
+## ⚙️ How it's built
+
+| Stage | Status | Files |
+|---|---|---|
+| **Tokenizer**: turns source text into tokens (keywords, numbers, strings, identifiers, operators, newlines) | ✅ Done | `src/project/tokenizer/` |
+| **Parser**: recursive-descent parser that builds an AST, with operator precedence (`parseExpression → parseTerm → parsePrimary`) | ✅ Done | `src/project/parser/` |
+| **AST nodes**: `NumberNode`, `StringNode`, `VariableNode`, `BinaryOpNode` | ✅ Done | `src/project/parser/` |
+| **Interpreter**: walks the AST and runs each instruction | 🚧 In progress | `src/project/interpreter/` |
+
+The design uses OOP throughout: every expression implements a common `Expression` interface, and each statement type (assign, print, if, repeat) is its own instruction class.
+
+## 🧠 What I learned
+
+- How a lexer handles multi-word keywords like `is greater than`
+- Writing a recursive-descent parser and encoding operator precedence in the grammar
+- Representing programs as trees so they can be evaluated later
+
+## 🗺️ Roadmap
+
+- [ ] Instruction classes + tree-walking interpreter
+- [ ] `less than` / equality comparisons
+- [ ] Error messages with line numbers
+- [ ] `Main` that runs a `.speek` file
 
 ---
 
-## 🚀 How to Run
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/Rakshita-0206/mini-scripting-engine.git
-cd mini-scripting-engine
-```
-
-**2. Compile**
-```bash
-javac Main.java
-```
-
-**3. Run**
-```bash
-java Main
-```
-
----
-
-## 📖 SPEEK Language Example
-
-```speek
-let x = 10
-let y = 20
-print x + y
-```
-
----
-
-## 🙋‍♀️ Author
-
-**Rakshita K Biradar**
-B.Tech Computer Science, Sitare University, Lucknow
-📧 su-24110@sitare.org | [GitHub](https://github.com/Rakshita-0206) | [LinkedIn](www.linkedin.com/in/rakshita-k-biradar-a218ab324
-
-)
-
----
-
-## 📄 License
-This project is open source and available under the [MIT License](LICENSE).
+**Rakshita K Biradar** · B.Tech CS, Sitare University · [GitHub](https://github.com/Rakshita-0206) · [LinkedIn](https://www.linkedin.com/in/rakshita-k-biradar-a218ab324)
